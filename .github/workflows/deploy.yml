@@ -38,7 +38,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: dist/frontend-quiz-angular/browser
+          path: dist/fm-interactive-rating-component/browser
 
   deploy:
     environment:
