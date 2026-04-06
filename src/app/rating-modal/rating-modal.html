@@ -1,6 +1,9 @@
-<section aria-labelledby="section-heading">
-  <img src="./icon-star.svg" alt="" class="base" />
-  <h2 id="section-heading">How did we do?</h2>
+<section aria-labelledby="rating-heading" [class.hide]="formSubmitted === true">
+  <div class="img-box">
+    <img src="./icon-star.svg" alt="" class="base-img" />
+  </div>
+
+  <h2 id="rating-heading">How did we do?</h2>
   <p>
     Please let us know how we did with your support request.
     All feedback is appreciated to help us
@@ -9,24 +12,24 @@
   <form (submit)="onSubmit($event)">
     <ul>
       <li>
-        <label for="rating-1">1</label>
         <input type="radio" value="1" id="rating-1" [formField]="ratingForm.rating">
+        <label for="rating-1">1</label>
       </li>
       <li>
-        <label for="rating-2">2</label>
         <input type="radio" value="2" id="rating-2" [formField]="ratingForm.rating">
+        <label for="rating-2">2</label>
       </li>
       <li>
-        <label for="rating-3">3</label>
         <input type="radio" value="3" id="rating-3" [formField]="ratingForm.rating">
+        <label for="rating-3">3</label>
       </li>
       <li>
-        <label for="rating-4">4</label>
         <input type="radio" value="4" id="rating-4" [formField]="ratingForm.rating">
+        <label for="rating-4">4</label>
       </li>
       <li>
-        <label for="rating-5">5</label>
         <input type="radio" value="5" id="rating-5" [formField]="ratingForm.rating">
+        <label for="rating-5">5</label>
       </li>
     </ul>
     <button type="submit" [disabled]="!ratingModel().rating">
@@ -34,6 +37,11 @@
     </button>
   </form>
 </section>
-<section aria-labelledby="section-thank">
-
+<section aria-labelledby="rating-thanks" class="submitted" [class.hide]="formSubmitted !== true">
+  <img src="./illustration-thank-you.svg" alt="Imgage title to thank you">
+  <p class="p-rated">You selected {{ ratingForm.rating().value() }} of 5</p>
+  <h2 id="rating-thanks">Thank you!</h2>
+  <p>We appreciate you taking the time to give a rating.
+    If you ever need more support, don’t hesitate to get in touch!
+  </p>
 </section>

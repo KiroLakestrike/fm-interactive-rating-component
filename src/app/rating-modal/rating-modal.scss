@@ -1,0 +1,165 @@
+@use '../../styles.scss' as *;
+
+
+
+
+.img-box {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    background-color: $colors-grey-900;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+
+    @include respond(tablet) {
+        width: 3rem;
+        height: 3rem;
+        padding: 1rem;
+    }
+}
+
+
+h2 {
+    font-size: $fs-24;
+    font-weight: $fw-bold;
+    margin-top: $spacing-300;
+
+    @include respond(tablet) {
+        font-size: $fs-28;
+        margin-top: $sp-32;
+    }
+}
+
+p {
+    color: $colors-grey-500;
+    font-size: $fs-14;
+    font-weight: $fw-regular;
+    margin-top: $spacing-200;
+
+    @include respond(tablet) {
+        font-size: $fs-15;
+    }
+}
+
+ul {
+    margin-top: $spacing-200;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    list-style: none;
+}
+
+li {
+    position: relative;
+    width: 2.625rem;
+    height: 2.625rem;
+
+    @include respond(tablet) {
+        width: 3.188rem;
+        height: 3.188rem;
+    }
+}
+
+label {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    color: $colors-grey-500;
+    font-size: $fs-14;
+    font-weight: $fw-bold;
+    padding-top: 3px;
+
+    @include respond(tablet) {
+        font-size: $fs-16;
+
+    }
+}
+
+
+input[type=radio] {
+    appearance: none;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: $colors-grey-900;
+
+    &:hover {
+        background-color: $colors-white;
+
+        &+label {
+            color: $colors-grey-900;
+        }
+    }
+
+    &:focus-visible {
+        background-color: $colors-white;
+
+        &+label {
+            color: $colors-grey-900;
+        }
+    }
+
+    &:checked {
+        background-color: $colors-orange-500;
+
+        &+label {
+            color: $colors-grey-900;
+        }
+    }
+}
+
+button {
+    margin-top: $sp-24;
+    width: 100%;
+    border-radius: 100vh;
+    padding: $sp-15;
+    color: $colors-grey-900;
+    background-color: $colors-orange-500;
+    border: none;
+
+    @include respond(tablet) {
+        margin-top: $sp-32;
+    }
+
+    &:disabled {
+        background-color: $colors-white;
+
+    }
+}
+
+.submitted {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 0;
+    justify-content: center;
+    align-items: center;
+
+    p {
+        text-align: center;
+    }
+}
+
+.p-rated {
+    background-color: $colors-grey-900;
+    border-radius: 100vh;
+    color: $colors-orange-500;
+    padding: $sp-6 $sp-12;
+
+    margin-top: $sp-24;
+
+    @include respond(tablet) {
+        margin-top: $sp-32;
+    }
+}
+
+.hide {
+    display: none;
+}

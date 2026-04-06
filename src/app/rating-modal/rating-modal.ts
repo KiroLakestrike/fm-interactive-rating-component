@@ -13,6 +13,7 @@ interface RatingData {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RatingModal {
+  formSubmitted:boolean = false;
   ratingModel: WritableSignal<RatingData> = signal<RatingData>({
     rating: '',
   });
@@ -22,6 +23,7 @@ export class RatingModal {
   });
 
   protected onSubmit($event: SubmitEvent) {
-
+    $event.preventDefault();
+    this.formSubmitted = true
   }
 }

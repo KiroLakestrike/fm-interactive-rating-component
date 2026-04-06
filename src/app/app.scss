@@ -1,0 +1,9 @@
+@use '../styles.scss' as *;
+
+main {
+    max-width: 25.75rem;
+
+    background: radial-gradient($gradient1 0%, $gradient2 100%);
+    padding: $spacing-300;
+    border-radius: 1rem;
+}
